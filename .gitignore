@@ -7,3 +7,5 @@ next-env.d.ts
 
 # PDF d'exemple régénéré depuis le site
 exemple-fiche-imprimee.pdf
+.vercel
+.env*
