@@ -3,7 +3,7 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Méthode et sources",
-  description: "Comment les fiches Interfiches sont construites, validées et mises à jour.",
+  description: "Comment les fiches Odontopharm sont construites, validées et mises à jour.",
 };
 
 export default function Page() {
@@ -34,11 +34,10 @@ export default function Page() {
 
       <h2>Sources retenues</h2>
       <p>
-        Les fiches s'appuieront exclusivement sur des recommandations professionnelles et des
-        sources institutionnelles françaises, citées avec leur date. Les références précises sont à
-        établir avec le professionnel référent avant la mise en ligne publique ; le champ
-        « Sources » de chaque fiche est aujourd'hui volontairement vide plutôt que rempli
-        approximativement.
+        Les fiches s'appuient sur des recommandations professionnelles, des sources
+        institutionnelles françaises et des publications scientifiques, citées avec leur date et un
+        lien vers le document d'origine. Dans le texte détaillé, les petits numéros
+        renvoient à la liste des sources, en bas de chaque fiche.
       </p>
 
       <h2>Mise à jour</h2>
@@ -54,7 +53,7 @@ export default function Page() {
         <li>Il ne remplace pas l'examen clinique ni le résumé des caractéristiques du produit.</li>
         <li>Il ne délivre aucun avis individuel et ne se substitue pas au prescripteur.</li>
         <li>Il ne recueille, ne stocke et ne transmet aucune donnée de santé.</li>
-        <li>Il ne vise pas l'exhaustivité : dix classes à fort enjeu, pas un catalogue.</li>
+        <li>Il ne vise pas l'exhaustivité : deux classes à fort enjeu, pas un catalogue.</li>
       </ul>
 
       <p style={{ marginTop: 28 }}>

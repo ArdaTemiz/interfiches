@@ -1,4 +1,4 @@
-# Interfiches
+# Odontopharm
 
 Site public de fiches médicaments à destination croisée patient / chirurgien-dentiste /
 pharmacien. Un moteur de recherche, une fiche par classe de médicaments, imprimable en un clic.
@@ -47,14 +47,15 @@ de santé.
 ```
 content/
   types.ts        Le modèle d'une fiche
-  fiches.ts       Les 10 fiches (c'est ici qu'on écrit le contenu)
+  anticoagulants.ts, bisphosphonates.ts   Les deux fiches (c'est ici qu'on écrit)
+  fiches.ts       La liste des fiches affichées
 lib/
   search.ts       Normalisation, tolérance aux fautes, scoring
 components/       Entête, recherche, volets, cartes
 app/
-  page.tsx              Accueil : recherche + les 10 classes
+  page.tsx              Accueil : recherche + les deux fiches
   fiche/[slug]/         La fiche
-  classes/              Index par catégorie
+  classes/              Liste des fiches
   methode/              Sources, circuit de validation
   a-propos/
   mentions-legales/     ⚠️ contient des champs « à compléter »
@@ -63,7 +64,7 @@ app/
 
 ## Ajouter ou modifier une fiche
 
-Tout se passe dans `content/fiches.ts`. Une fiche est un objet ; le type `Fiche`
+Tout se passe dans `content/`, un fichier par fiche, à déclarer dans `fiches.ts`. Une fiche est un objet ; le type `Fiche`
 (`content/types.ts`) garantit qu'aucune rubrique n'est oubliée — si le contenu est incomplet, le
 build échoue.
 
@@ -73,6 +74,9 @@ Points d'attention :
   les gens tapent réellement : « fluidifiant du sang », « sang trop liquide », les fautes
   d'orthographe courantes, les abréviations. La recherche tolère déjà les accents et les fautes
   de frappe, mais pas un mot absent.
+- **`details`** (facultatif) contient le texte complet, profil par profil, affiché sous la synthèse.
+  « [2] » dans un texte renvoie à la 2ᵉ entrée de `sources` : ne pas réordonner cette liste sans
+  corriger les renvois.
 - **`statut`** passe à `"valide"` uniquement une fois la fiche relue et signée. Renseigner alors
   `validePar` (nom et qualité) et remplir `sources`.
 - Le bandeau d'avertissement du site disparaîtra quand toutes les fiches seront validées — voir
@@ -80,8 +84,7 @@ Points d'attention :
 
 ## Reste à faire avant mise en ligne
 
-- [ ] Relecture, correction et validation des 10 fiches par les professionnels référents.
-- [ ] Renseigner les sources de chaque fiche.
+- [ ] Relecture, correction et validation des deux fiches par les professionnels référents.
 - [ ] Compléter les mentions légales (éditeur, directeur de publication, hébergeur, licence).
-- [ ] Choisir le nom définitif et le nom de domaine (« Interfiches » est provisoire).
+- [ ] Choisir le nom de domaine.
 - [ ] Retirer le bandeau « version de travail » une fois la validation faite.

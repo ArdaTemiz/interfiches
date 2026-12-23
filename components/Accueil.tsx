@@ -9,7 +9,7 @@ import { IconeLoupe } from "./Icones";
 import SelecteurProfil from "./SelecteurProfil";
 import CarteFiche from "./CarteFiche";
 
-const EXEMPLES = ["anticoagulant", "Xarelto", "bisphosphonate", "diabète", "allergie pénicilline"];
+const EXEMPLES = ["anticoagulant", "Xarelto", "AVK", "bisphosphonate", "ostéoporose"];
 
 export default function Accueil({ fiches }: { fiches: Fiche[] }) {
   const [requete, setRequete] = useState("");
@@ -130,8 +130,8 @@ export default function Accueil({ fiches }: { fiches: Fiche[] }) {
                       Aucune fiche pour « {requete.trim()} ».
                     </p>
                     <p style={{ margin: "6px 0 0", fontSize: 14 }}>
-                      Dix classes sont couvertes pour l'instant.{" "}
-                      <Link href="/classes/">Voir la liste complète</Link>
+                      Le site couvre les anticoagulants oraux et les bisphosphonates.{" "}
+                      <Link href="/classes/">Voir les fiches</Link>
                     </p>
                   </div>
                 )}
@@ -152,8 +152,8 @@ export default function Accueil({ fiches }: { fiches: Fiche[] }) {
         <section className="section">
           <div className="conteneur">
             <div className="section-entete">
-              <h2>Les dix classes couvertes</h2>
-              <p>Classées par enjeu en pratique dentaire</p>
+              <h2>Les fiches</h2>
+              <p>Deux traitements à fort enjeu en pratique dentaire</p>
             </div>
             <div className="grille">
               {fiches.map((f) => (

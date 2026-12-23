@@ -34,7 +34,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   return (
     <article className="conteneur">
       <nav className="fil">
-        <Link href="/">Accueil</Link> · <Link href="/classes/">Toutes les fiches</Link> ·{" "}
+        <Link href="/">Accueil</Link> · <Link href="/classes/">Les fiches</Link> ·{" "}
         {fiche.categorie}
       </nav>
 
@@ -67,36 +67,61 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         >
           Les trois volets sont affichés côte à côte sur grand écran et à l'impression.
         </p>
-        <BoutonImprimer />
+        <div className="boutons">
+          {fiche.details && (
+            <a className="bouton bouton-secondaire" href="#detail">
+              Lire la fiche en détail
+            </a>
+          )}
+          <BoutonImprimer />
+        </div>
       </div>
 
-      <Volets fiche={fiche} />
+      <Volets fiche={fiche}>
+        {fiche.arbre && (
+          <section className="arbre">
+            <h3>Arbre décisionnel</h3>
+            <p className="question">{fiche.arbre.question}</p>
+            <div className="branches">
+              {fiche.arbre.branches.map((b, i) => (
+                <div key={i} className="branche">
+                  <span className="si">{b.si}</span>
+                  <span className="fleche" aria-hidden="true">→</span>
+                  <span className="alors">{b.alors}</span>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+      </Volets>
 
-      {fiche.arbre && (
-        <section className="arbre">
-          <h3>Arbre décisionnel</h3>
-          <p className="question">{fiche.arbre.question}</p>
-          <div className="branches">
-            {fiche.arbre.branches.map((b, i) => (
-              <div key={i} className="branche">
-                <span className="si">{b.si}</span>
-                <span className="fleche" aria-hidden="true">→</span>
-                <span className="alors">{b.alors}</span>
-              </div>
+      {fiche.sources.length > 0 && (
+        <section className="sources" id="sources">
+          <h2>Sources</h2>
+          <ol>
+            {fiche.sources.map((s, i) => (
+              <li key={s.titre} id={`source-${i + 1}`}>
+                {s.url ? (
+                  <a href={s.url} target="_blank" rel="noopener noreferrer">
+                    {s.titre}
+                  </a>
+                ) : (
+                  s.titre
+                )}
+                {s.annee && `, ${s.annee}`}
+              </li>
             ))}
-          </div>
+          </ol>
         </section>
       )}
 
       <dl className="fiche-pied">
-        <div>
-          <dt>Sources</dt>
-          <dd>
-            {fiche.sources.length > 0
-              ? fiche.sources.map((s) => s.titre).join(" · ")
-              : "À compléter par le professionnel référent."}
-          </dd>
-        </div>
+        {fiche.sources.length === 0 && (
+          <div>
+            <dt>Sources</dt>
+            <dd>À compléter par le professionnel référent.</dd>
+          </div>
+        )}
         <div>
           <dt>Validation</dt>
           <dd>{fiche.validePar ?? "Fiche non validée à ce jour."}</dd>
@@ -115,7 +140,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       </p>
 
       <div className="impression-pied">
-        Interfiches — {fiche.titre} — mis à jour le {dateFr}. Document imprimé depuis le site,
+        Odontopharm — {fiche.titre} — mis à jour le {dateFr}. Document imprimé depuis le site,
         vérifier la version en ligne avant utilisation.
       </div>
     </article>

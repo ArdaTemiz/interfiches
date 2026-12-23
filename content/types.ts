@@ -36,6 +36,19 @@ export type Source = {
   annee?: string;
 };
 
+/**
+ * Un bloc de la fiche détaillée. Dans les textes, « [2] » ou « [1,3] » renvoie
+ * aux entrées 2, ou 1 et 3, de la liste `sources` de la fiche.
+ */
+export type Bloc =
+  | { type: "texte"; texte: string }
+  | { type: "liste"; intro?: string; items: string[] }
+  | { type: "encart"; texte: string; ton?: "alerte" }
+  | { type: "tableau"; entetes: string[]; lignes: string[][] }
+  | { type: "idees"; items: { idee: string; reponse: string }[] };
+
+export type Section = { titre: string; blocs: Bloc[] };
+
 export type Fiche = {
   slug: string;
   titre: string;
@@ -50,6 +63,8 @@ export type Fiche = {
   synonymes: string[];
   volets: Record<ProfilId, Volet>;
   arbre?: EtapeArbre;
+  /** Texte complet, sous la synthèse : une liste de sections par profil. */
+  details?: Record<ProfilId, Section[]>;
   sources: Source[];
   validePar: string | null;
   maj: string;

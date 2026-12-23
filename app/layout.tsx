@@ -6,11 +6,11 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "Interfiches — médicaments et soins dentaires",
-    template: "%s — Interfiches",
+    default: "Odontopharm — médicaments et soins dentaires",
+    template: "%s — Odontopharm",
   },
   description:
-    "Fiches synthétiques par classe de médicaments : ce que le patient, le chirurgien-dentiste et le pharmacien doivent vérifier avant un soin dentaire.",
+    "Anticoagulants, bisphosphonates et soins dentaires : ce que le patient, le chirurgien-dentiste et le pharmacien doivent vérifier avant un soin dentaire.",
   // Tant que les fiches ne sont pas validées, le site ne doit pas être référencé.
   // À retirer au moment de la mise en ligne publique.
   robots: { index: false, follow: false },
@@ -41,7 +41,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <div className="conteneur colonnes">
               <div className="mention">
                 <p style={{ margin: "0 0 8px", fontWeight: 650, color: "var(--texte-doux)" }}>
-                  Interfiches <span style={{ fontWeight: 400 }}>— nom provisoire</span>
+                  Odontopharm
                 </p>
                 <p style={{ margin: 0 }}>
                   Information générale à destination des patients et des professionnels de santé.
@@ -50,7 +50,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 </p>
               </div>
               <nav>
-                <Link href="/classes/">Toutes les fiches</Link>
+                <Link href="/classes/">Les fiches</Link>
                 <Link href="/methode/">Méthode et sources</Link>
                 <Link href="/a-propos/">À propos</Link>
                 <Link href="/mentions-legales/">Mentions légales</Link>

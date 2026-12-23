@@ -8,7 +8,7 @@ export default function NotFound() {
         Cette page n'existe pas ou la fiche n'a pas encore été rédigée.
       </p>
       <p>
-        <Link href="/">Revenir à la recherche</Link> · <Link href="/classes/">Voir toutes les fiches</Link>
+        <Link href="/">Revenir à la recherche</Link> · <Link href="/classes/">Voir les fiches</Link>
       </p>
     </div>
   );

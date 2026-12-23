@@ -3,7 +3,7 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "À propos",
-  description: "Pourquoi Interfiches existe et à qui le site s'adresse.",
+  description: "Pourquoi Odontopharm existe et à qui le site s'adresse.",
 };
 
 export default function Page() {
@@ -28,9 +28,8 @@ export default function Page() {
       <h2>Le parti pris</h2>
       <ul>
         <li>
-          <strong>Court.</strong> Une fiche tient sur un écran par volet et sur deux pages à
-          l'impression. Ce n'est pas un ouvrage de référence, c'est une vérification de deux
-          minutes.
+          <strong>Court d'abord.</strong> La synthèse tient sur deux pages à l'impression : c'est une
+          vérification de deux minutes. Le détail et les sources sont juste en dessous.
         </li>
         <li>
           <strong>Ouvert.</strong> Pas de compte, pas d'inscription, pas de mur payant. Le site est
@@ -41,15 +40,16 @@ export default function Page() {
           stockée ou transmise. Le site est une documentation, pas un dossier patient.
         </li>
         <li>
-          <strong>Limité volontairement.</strong> Dix classes de médicaments à fort enjeu en
-          pratique dentaire, plutôt qu'un catalogue impossible à maintenir.
+          <strong>Limité volontairement.</strong> Deux classes de médicaments à fort enjeu en
+          pratique dentaire, les anticoagulants oraux et les bisphosphonates, traitées à fond
+          plutôt qu'un catalogue impossible à maintenir.
         </li>
       </ul>
 
       <h2>Où en est le projet</h2>
       <p>
         Le site est fonctionnel : moteur de recherche, fiches, impression. Le travail restant porte
-        sur le contenu — relecture, correction, sourçage et validation de chaque fiche par les
+        sur le contenu — relecture, correction et validation de chaque fiche par les
         professionnels référents. C'est cette étape qui déterminera la date de mise en ligne
         publique.
       </p>

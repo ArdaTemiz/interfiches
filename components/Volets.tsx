@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import type { Fiche, ProfilId, Volet } from "@/content/types";
+import Details from "./Details";
 import { PROFILS, useProfil } from "./Profil";
 
 const RUBRIQUES: { cle: keyof Volet; titre: string; classe?: string }[] = [
@@ -11,7 +12,11 @@ const RUBRIQUES: { cle: keyof Volet; titre: string; classe?: string }[] = [
   { cle: "alerterSi", titre: "Alerter si", classe: "alerte" },
 ];
 
-export default function Volets({ fiche }: { fiche: Fiche }) {
+/**
+ * Les trois volets, puis `children` (l'arbre décisionnel), puis la fiche
+ * détaillée : le profil affiché est commun à la synthèse et au détail.
+ */
+export default function Volets({ fiche, children }: { fiche: Fiche; children?: ReactNode }) {
   const { profil } = useProfil();
   const [actif, setActif] = useState<ProfilId>("patient");
 
@@ -65,6 +70,10 @@ export default function Volets({ fiche }: { fiche: Fiche }) {
           </section>
         ))}
       </div>
+
+      {children}
+
+      {fiche.details && <Details details={fiche.details} actif={actif} choisir={setActif} />}
     </>
   );
 }
