@@ -5,30 +5,30 @@ export const metadata: Metadata = {
   description: "Éditeur, hébergeur, avertissement médical et données personnelles.",
 };
 
-const AREMPLIR = { color: "var(--ambre)", background: "var(--ambre-fond)", padding: "1px 7px", borderRadius: 4, fontSize: 13.5, fontWeight: 600 };
+// Renseigné dans les réglages Vercel du projet, pour ne pas figurer dans le dépôt public.
+const CONTACT = process.env.CONTACT_EMAIL;
 
 export default function Page() {
   return (
     <div className="conteneur-etroit section prose">
       <h1 style={{ fontSize: 32 }}>Mentions légales</h1>
       <p className="chapo">
-        Les éléments ci-dessous doivent être complétés avant toute mise en ligne publique.
+        Qui publie ce site, où il est hébergé, et ce qu'il ne remplace pas.
       </p>
 
       <h2>Éditeur du site</h2>
       <p>
-        <span style={AREMPLIR}>À compléter</span> — nom ou raison sociale, statut, adresse, adresse
-        de courriel de contact, et le cas échéant numéro d'inscription à l'ordre professionnel.
+        Ce site est édité à titre non professionnel par un particulier, qui a choisi de ne pas
+        afficher son identité, comme la loi le permet.
       </p>
-
-      <h2>Directeur de la publication</h2>
       <p>
-        <span style={AREMPLIR}>À compléter</span> — nom et qualité.
+        Contact : {CONTACT ? <a href={`mailto:${CONTACT}`}>{CONTACT}</a> : "adresse à venir"}.
       </p>
 
       <h2>Hébergeur</h2>
       <p>
-        <span style={AREMPLIR}>À compléter</span> — dénomination et adresse de l'hébergeur.
+        Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723, États-Unis —{" "}
+        <a href="https://vercel.com" target="_blank" rel="noopener noreferrer">vercel.com</a>.
       </p>
 
       <h2>Avertissement médical</h2>
@@ -59,8 +59,8 @@ export default function Page() {
 
       <h2>Propriété intellectuelle</h2>
       <p>
-        <span style={AREMPLIR}>À compléter</span> — conditions de réutilisation des fiches et
-        licence retenue.
+        Les fiches peuvent être imprimées et partagées telles quelles, avec leur date et leurs
+        sources. Pour toute autre réutilisation, écrivez à l'adresse de contact ci-dessus.
       </p>
     </div>
   );

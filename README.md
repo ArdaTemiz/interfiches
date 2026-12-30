@@ -56,7 +56,7 @@ app/
   classes/              Liste des fiches
   methode/              Méthode et sources
   a-propos/
-  mentions-legales/     ⚠️ contient des champs « à compléter »
+  mentions-legales/
   globals.css           Tout le style, y compris l'impression
 ```
 
@@ -80,5 +80,5 @@ Points d'attention :
 
 ## Reste à faire avant mise en ligne
 
-- [ ] Compléter les mentions légales (éditeur, directeur de publication, hébergeur, licence).
+- [ ] Renseigner `CONTACT_EMAIL` dans les variables d'environnement Vercel (mentions légales).
 - [ ] Retirer `noindex` dans `app/layout.tsx` une fois les mentions légales complètes.
