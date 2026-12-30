@@ -123,7 +123,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
           </div>
         )}
         <div>
-          <dt>Validation</dt>
+          <dt>{fiche.validePar ? "Rédaction" : "Validation"}</dt>
           <dd>{fiche.validePar ?? "Fiche non validée à ce jour."}</dd>
         </div>
         <div>

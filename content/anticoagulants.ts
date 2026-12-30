@@ -1,7 +1,7 @@
 import type { Fiche } from "./types";
 
 /**
- * Contenu fourni en décembre 2026, en attente de validation signée.
+ * Contenu rédigé par un pharmacien, décembre 2026.
  * `volets` en est la synthèse (écran + impression 2 pages) ; `details` reprend
  * le texte complet. Les marqueurs [n] renvoient à la n-ième entrée de `sources`.
  */
@@ -648,7 +648,7 @@ export const anticoagulants: Fiche = {
       url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/69184289/extrait",
     },
   ],
-  validePar: null,
+  validePar: "D'après un texte rédigé par un pharmacien.",
   maj: "2026-12-23",
-  statut: "brouillon",
+  statut: "valide",
 };

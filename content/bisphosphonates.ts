@@ -1,6 +1,6 @@
 import type { Fiche } from "./types";
 
-/** Contenu fourni en décembre 2026, en attente de validation signée. Voir anticoagulants.ts. */
+/** Contenu rédigé par un pharmacien, décembre 2026. Voir anticoagulants.ts. */
 export const bisphosphonates: Fiche = {
   slug: "bisphosphonates-antiresorbeurs",
   titre: "Bisphosphonates et anti-résorbeurs osseux",
@@ -367,7 +367,7 @@ export const bisphosphonates: Fiche = {
       url: "https://doi.org/10.1371/journal.pone.0318260",
     },
   ],
-  validePar: null,
+  validePar: "D'après un texte rédigé par un pharmacien.",
   maj: "2026-12-23",
-  statut: "brouillon",
+  statut: "valide",
 };

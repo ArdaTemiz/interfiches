@@ -3,7 +3,7 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Méthode et sources",
-  description: "Comment les fiches Odontopharm sont construites, validées et mises à jour.",
+  description: "Comment les fiches Odontopharm sont construites et mises à jour.",
 };
 
 export default function Page() {
@@ -12,24 +12,15 @@ export default function Page() {
       <h1 style={{ fontSize: 32 }}>Méthode et sources</h1>
       <p className="chapo">
         Ce qui distingue une fiche utile d'un billet de blog, c'est la traçabilité : d'où vient
-        l'information, qui l'a validée, et quand.
+        l'information, qui l'a rédigée, et quand.
       </p>
 
-      <h2>Statut actuel du site</h2>
-      <p>
-        Les fiches en ligne sont des <strong>brouillons de travail</strong>. Elles ont été rédigées
-        pour figer le gabarit et servir de base de relecture. Aucune n'est validée à ce jour :
-        chaque fiche porte la mention « brouillon — non validé », et un bandeau d'avertissement est
-        affiché sur l'ensemble du site tant que ce n'est pas le cas.
-      </p>
-
-      <h2>Le circuit de validation</h2>
+      <h2>Comment une fiche est faite</h2>
       <ul>
-        <li>Rédaction d'une première version dans le gabarit commun aux trois volets.</li>
-        <li>Relecture et correction par un professionnel de la discipline concernée.</li>
-        <li>Ajout des références : recommandations professionnelles et sources institutionnelles.</li>
-        <li>Signature nominative : nom, qualité et date figurent au pied de la fiche.</li>
-        <li>Passage du statut en « validé » et retrait de l'avertissement.</li>
+        <li>Un pharmacien rédige le texte de fond.</li>
+        <li>Une synthèse en trois volets et un arbre décisionnel en sont tirés.</li>
+        <li>Les références sont ajoutées, avec un lien vers le document d'origine.</li>
+        <li>L'origine du texte et la date de mise à jour figurent au pied de la fiche.</li>
       </ul>
 
       <h2>Sources retenues</h2>

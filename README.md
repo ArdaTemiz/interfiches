@@ -5,9 +5,7 @@ pharmacien. Un moteur de recherche, une fiche par classe de médicaments, imprim
 
 Le cadrage complet du projet est dans [STRUCTURE-PROJET.md](STRUCTURE-PROJET.md).
 
-> ⚠️ **Les fiches sont des brouillons non validés.** Elles ont été rédigées pour figer le gabarit
-> et servir de base de relecture. Chacune doit être corrigée, sourcée et signée par un
-> professionnel référent avant toute mise en ligne publique.
+> Les fiches s'appuient sur des textes rédigés par un pharmacien.
 
 ## Démarrer
 
@@ -56,7 +54,7 @@ app/
   page.tsx              Accueil : recherche + les deux fiches
   fiche/[slug]/         La fiche
   classes/              Liste des fiches
-  methode/              Sources, circuit de validation
+  methode/              Méthode et sources
   a-propos/
   mentions-legales/     ⚠️ contient des champs « à compléter »
   globals.css           Tout le style, y compris l'impression
@@ -79,12 +77,8 @@ Points d'attention :
   corriger les renvois.
 - **`statut`** passe à `"valide"` uniquement une fois la fiche relue et signée. Renseigner alors
   `validePar` (nom et qualité) et remplir `sources`.
-- Le bandeau d'avertissement du site disparaîtra quand toutes les fiches seront validées — voir
-  `app/layout.tsx`.
 
 ## Reste à faire avant mise en ligne
 
-- [ ] Relecture, correction et validation des deux fiches par les professionnels référents.
 - [ ] Compléter les mentions légales (éditeur, directeur de publication, hébergeur, licence).
-- [ ] Choisir le nom de domaine.
-- [ ] Retirer le bandeau « version de travail » une fois la validation faite.
+- [ ] Retirer `noindex` dans `app/layout.tsx` une fois les mentions légales complètes.

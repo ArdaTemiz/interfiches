@@ -46,14 +46,6 @@ export default function Page() {
         </li>
       </ul>
 
-      <h2>Où en est le projet</h2>
-      <p>
-        Le site est fonctionnel : moteur de recherche, fiches, impression. Le travail restant porte
-        sur le contenu — relecture, correction et validation de chaque fiche par les
-        professionnels référents. C'est cette étape qui déterminera la date de mise en ligne
-        publique.
-      </p>
-
       <h2>Contribuer</h2>
       <p>
         Les remarques de terrain sont les bienvenues, en particulier sur ce qui manque, ce qui est

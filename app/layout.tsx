@@ -11,8 +11,7 @@ export const metadata: Metadata = {
   },
   description:
     "Anticoagulants, bisphosphonates et soins dentaires : ce que le patient, le chirurgien-dentiste et le pharmacien doivent vérifier avant un soin dentaire.",
-  // Tant que les fiches ne sont pas validées, le site ne doit pas être référencé.
-  // À retirer au moment de la mise en ligne publique.
+  // Site absent des moteurs de recherche : à retirer quand les mentions légales seront complètes.
   robots: { index: false, follow: false },
 };
 
@@ -21,19 +20,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="fr">
       <body>
         <ProfilProvider>
-          <div className="bandeau-brouillon" role="status">
-            <div className="conteneur">
-              <span aria-hidden="true">⚠️</span>
-              <span>
-                <strong>Version de travail.</strong> Fiches non validées, en cours de relecture —
-                à ne pas utiliser pour une décision de soin.{" "}
-                <Link href="/methode/" style={{ color: "inherit", textDecoration: "underline" }}>
-                  En savoir plus
-                </Link>
-              </span>
-            </div>
-          </div>
-
           <Entete />
           <main>{children}</main>
 

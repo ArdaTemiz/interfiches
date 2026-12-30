@@ -69,19 +69,6 @@ h1, h2, h3, h4 { color: var(--encre); line-height: 1.25; margin: 0; letter-spaci
 .conteneur { max-width: var(--largeur); margin: 0 auto; padding: 0 24px; }
 .conteneur-etroit { max-width: 760px; margin: 0 auto; padding: 0 24px; }
 
-/* --------------------------------------------------------------- Bandeau */
-
-.bandeau-brouillon {
-  background: var(--ambre-fond);
-  border-bottom: 1px solid var(--ambre-bord);
-  color: var(--ambre);
-  font-size: 13.5px;
-  line-height: 1.5;
-  padding: 10px 0;
-}
-.bandeau-brouillon .conteneur { display: flex; gap: 10px; align-items: flex-start; }
-.bandeau-brouillon strong { color: #7a5400; }
-
 /* ---------------------------------------------------------------- Entête */
 
 .entete {
@@ -523,7 +510,7 @@ h1, h2, h3, h4 { color: var(--encre); line-height: 1.25; margin: 0; letter-spaci
   body { font-size: 9pt; line-height: 1.4; }
   @page { size: A4; margin: 11mm 10mm; }
 
-  .entete, .pied, .barre-actions, .onglets, .fil, .bandeau-brouillon,
+  .entete, .pied, .barre-actions, .onglets, .fil,
   .profil-ligne, .recherche, .no-print { display: none !important; }
 
   .conteneur, .conteneur-etroit { max-width: none; padding: 0; }
